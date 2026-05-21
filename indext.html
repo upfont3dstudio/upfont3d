@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Upfont3d | استوديو رسم</title>
+ <!-- CSS/player------كود الي تت لربط عناصر سي اس اس---->
+    <link rel="stylesheet" href="CSS/upfont3d.css">
+ <!-- كود صورة بجانب العنوان الموقع في بحث --> 
+ <link rel="icon" href="img/up1.png">
+  <!-- كود صورة بجانب العنوان الموقع في بحث -->
+<style>
+
+/* Section Title */
+.section{padding:80px 5%;touch-action:pan-y}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:36px;margin-bottom:10px}
+.section-title p{color:var(--muted)}
+
+/* Horizontal scroll sections */
+.scroll-row{
+ display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;
+ padding-bottom:10px;-webkit-overflow-scrolling:touch
+}
+.scroll-row::-webkit-scrollbar{display:none}
+.scroll-item{
+ flex:0 0 280px;scroll-snap-align:start;
+ border-radius:12px;overflow:hidden;position:relative;
+ cursor:pointer;transition:0.3s;background:var(--card);border:1px solid var(--border)
+}
+.scroll-item:hover{transform:scale(1.02)}
+.scroll-item img{height:180px;object-fit:cover}
+.scroll-item.overlay{
+ position:absolute;bottom:0;left:0;right:0;
+ background:linear-gradient(transparent,rgba(0,0,0,0.8));
+ padding:15px
+}
+.scroll-item.overlay h4{font-size:16px;margin-bottom:5px}
+.scroll-item.overlay p{font-size:13px;color:var(--muted)}
+
+/* Team */
+.team-card{
+ flex:0 0 260px;scroll-snap-align:start;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:12px;padding:25px;text-align:center;transition:0.3s
+}
+.team-card:hover{border-color:var(--accent);transform:translateY(-5px)}
+.team-card img{width:120px;height:120px;border-radius:50%;margin:0 auto 15px;border:3px solid var(--accent)}
+.team-card h4{font-size:18px;margin-bottom:5px}
+.team-card p{color:var(--muted);font-size:14px}
+
+  /* News ticker */
+.news-ticker{
+ width:100%;overflow:hidden;background:var(--card);
+ border:1px solid var(--border);border-radius:8px;
+ padding:12px;margin:25px 0
+}
+.news-ticker span{
+ display:inline-block;white-space:nowrap;
+ animation:scroll 15s linear infinite;
+ color:var(--accent);font-weight:600;font-size:16px
+}
+@keyframes scroll{
+ 0%{transform:translateX(100%)}
+ 100%{transform:translateX(-100%)}
+}
+
+/* ===== SLIDER ===== */
+.uf-slider{
+ position:relative; width:100%; max-width:9000px;margin:5px auto 0;
+ aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+ touch-action:pan-y
+}
+.uf-slide{
+ position:absolute;top:0;left:0;width:100%;height:100%;
+ opacity:0;transition:opacity 0.8s ease-in-out;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:white;text-align:center;padding:20px
+}
+.uf-slide.uf-active{opacity:1;z-index:1}
+.uf-emoji{font-size:70px;margin-bottom:12px}
+.uf-title{font-size:28px;font-weight:bold;margin-bottom:8px}
+.uf-desc{font-size:16px;opacity:0.9}
+.uf-live-badge{
+ position:absolute;top:14px;left:14px;background:#ff0000;color:white;
+ padding:5px 10px;border-radius:5px;font-size:13px;font-weight:bold;
+ display:flex;align-items:center;gap:6px;z-index:3;animation:ufBlink 1.5s infinite
+}
+.uf-live-dot{width:8px;height:8px;background:white;border-radius:50%}
+@keyframes ufBlink{0%,100%{opacity:1}50%{opacity:0}}
+.uf-dots{
+ position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+ display:flex;gap:10px;z-index:2
+}
+.uf-dot{
+ width:11px;height:11px;border-radius:50%;
+ background:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.3s
+}
+.uf-dot.uf-active{background:white;transform:scale(1.3)}
+
+@media(max-width:768px){
+.navbar.nav-links{display:none}
+.hero h1{font-size:36px}
+.video-showcase{flex:0 0 280px}
+.scroll-item{flex:0 0 220px}
+.team-card{flex:0 0 220px}
+.hero-bg-title{font-size:20px}
+}
+
+
+:root{
+  --bg:#0a0a0c;
+  --card:#141417;
+  --border:#222226;
+  --accent:#ff3d57;
+  --text:#f0f0f3;
+  --muted:#8b8b93;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Tajawal","Inter",sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+img,video{width:100%;display:block;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{border:none;background:none;color:inherit;cursor:pointer}
+
+/* Navbar */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,12,0.8);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:16px 5%;display:flex;align-items:center;justify-content:space-between
+}
+.navbar .logo{font-size:22px;font-weight:800;letter-spacing:2px}
+.navbar .logo span{color:var(--accent)}
+.navbar .nav-links{display:flex;gap:30px;font-size:15px}
+.navbar .nav-links a{opacity:0.7;transition:0.2s}
+.navbar .nav-links a:hover,.navbar .nav-links a.active{opacity:1;color:var(--accent)}
+.navbar .cta{
+  padding:10px 20px;background:var(--accent);border-radius:6px;font-weight:600;
+  transition:0.2s
+}
+.navbar .cta:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(255,61,87,0.4)}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:100;background:var(--card);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.navbar .logo{display:flex;align-items:center;gap:10px}
+.navbar .logo img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.navbar .logo span{font-weight:700;font-size:18px}
+.navbar .menu{display:flex;gap:20px}
+.navbar .menu a{font-size:15px;opacity:0.8;padding-bottom:4px}
+.navbar .menu a.active{opacity:1;border-bottom:2px solid var(--accent)}
+.navbar .dots{font-size:24px;padding:5px;cursor:pointer;position:relative}
+.dropdown-menu{display:none;position:absolute;top:45px;left:16px;background:var(--card);border:1px solid var(--border);border-radius:8px;min-width:160px;z-index:101}
+.dropdown-menu.show{display:block}
+.dropdown-menu a{display:block;padding:10px 14px;border-bottom:1px solid var(--border);font-size:14px}
+.dropdown-menu a:hover{background:#2a2a2a}
+
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:56px;right:0;width:75%;height:100%;background:var(--card);padding:20px;z-index:99;border-left:1px solid var(--border)}
+.mobile-menu.show{display:block}
+.mobile-menu a{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+
+/* Hero */
+.hero{
+  position:relative;
+  text-align:center;padding:100px 20px 80px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(230,57,70,0.08) 0%,transparent 100%)
+}
+.hero h1{font-size:42px;font-weight:800;margin-bottom:12px}
+.hero p{font-size:16px;color:var(--muted);max-width:600px;margin:0 auto}
+
+/* Profile image on cover */
+.hero-profile{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  width:90px;height:90px;border-radius:50%;
+  border:3px solid var(--accent);overflow:hidden;
+  box-shadow:0 0 20px rgba(230,57,70,0.4);
+  opacity:0;animation:fadeProfile 60s forwards
+}
+.hero-profile img{width:100%;height:100%;object-fit:cover}
+@keyframes fadeProfile{
+ 0%{opacity:1}
+ 95%{opacity:1}
+ 100%{opacity:0}
+}
+
+
+
+/* Hero */
+.hero{
+  height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 5%;
+  background:linear-gradient(180deg,rgba(255,61,87,0.1) 0%,transparent 100%)
+}
+.hero h1{font-size:56px;font-weight:800;margin-bottom:16px;line-height:1.2}
+.hero p{font-size:18px;color:var(--muted);max-width:600px;margin-bottom:30px}
+.hero .btn-group{display:flex;gap:15px}
+.hero .btn{
+  padding:14px 28px;border-radius:6px;font-weight:600;transition:0.2s
+}
+.btn-primary{background:var(--accent)}
+.btn-secondary{border:1px solid var(--border);background:var(--card)}
+.btn:hover{transform:translateY(-3px)}
+
+/* Section Title */
+.section{padding:80px 5%}
+.section-title{
+  text-align:center;margin-bottom:50px
+}
+.section-title h2{font-size:36px;margin-bottom:10px}
+.section-title p{color:var(--muted)}
+
+/* Masonry Gallery */
+.gallery{
+  column-count:4;column-gap:15px
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:15px;
+  border-radius:12px;overflow:hidden;position:relative;
+  cursor:pointer;transition:0.3s
+}
+.gallery-item:hover{transform:scale(1.02)}
+.gallery-item img{height:auto}
+.gallery-item .overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,0.8));
+  padding:20px;opacity:0;transition:0.3s
+}
+.gallery-item:hover .overlay{opacity:1}
+.gallery-item .overlay h4{font-size:16px;margin-bottom:5px}
+.gallery-item .overlay p{font-size:13px;color:var(--muted)}
+
+/* Video Showcase */
+.video-showcase{
+  background:var(--card);border-radius:16px;overflow:hidden;
+  margin-bottom:30px;border:1px solid var(--border)
+}
+.video-showcase video{height:500px}
+.video-info{padding:25px}
+.video-info h3{font-size:24px;margin-bottom:8px}
+.video-info p{color:var(--muted)}
+
+/* Team Section */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.team-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:25px;text-align:center;transition:0.3s
+}
+.team-card:hover{border-color:var(--accent);transform:translateY(-5px)}
+.team-card img{
+  width:120px;height:120px;border-radius:50%;margin:0 auto 15px;
+  border:3px solid var(--accent)
+}
+.team-card h4{font-size:18px;margin-bottom:5px}
+.team-card p{color:var(--muted);font-size:14px}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--border);padding:50px 5%;
+  text-align:center;background:var(--card)
+}
+.footer .social{display:flex;gap:20px;justify-content:center;margin-bottom:25px}
+.footer .social a{
+  width:45px;height:45px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--border);border-radius:50%;
+  font-size:20px;transition:0.3s
+}
+.footer .social a:hover{background:var(--accent);border-color:var(--accent)}
+.footer p{color:var(--muted);font-size:14px}
+
+@media(max-width:1200px){.gallery{column-count:3}}
+@media(max-width:900px){.gallery{column-count:2}}
+@media(max-width:768px){
+  .navbar .nav-links{display:none}
+  .hero h1{font-size:36px}
+  .gallery{column-count:1}
+  .video-showcase video{height:300px}
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="logo"><img src="img/img_pro_upfont3d23.png" alt="">Studio<span>upfont3d</span></div>
+  
+  <div class="nav-links">
+    <a href="#" class="active">الرئيسية</a>
+    <a href="#works">الأعمال</a>
+    <a href="#videos">الفيديو</a>
+    <a href="#team">الفريق</a>
+    <a href="#contact">تواصل</a>
+    
+  </div>
+  <a href="#contact" class="cta">اطلب عمل</a>
+  <div class="dots" onclick="toggleDropdown()">☰
+<div class="dropdown-menu" id="dropdown">
+<a href="#home">Home</a>
+<a href="#videos">Video</a>
+<a href="#about">Info</a>
+<a href="#stunning">Stunning</a>
+<a href="#" onclick="sharePage()">Share</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<a href="#home">🏠 الرئيسية</a>
+<a href="#videos">🎬 مقاطع</a>
+<a href="#store">🛒 المتجر</a>
+<a href="#gallery">🖼️ المعرض</a>
+<a href="#fans">👥 الفانز</a>
+</div>
+
+
+<!-- Hero -->
+
+<div class="hero">
+  <!-- السلايدر الرئيسي -->
+  <div class="uf-slider" id="ufSlider">
+    <div class="uf-live-badge">
+      <span class="uf-live-dot"></span>
+      مباشر
+    </div>
+
+    <div class="uf-slide uf-active">
+        <div class="hero-profile">
+    <img src="img/img_pro_upfont3d23.png" onerror="this.src='https://via.placeholder.com/90'">
+  </div>
+      <div class="uf-emoji"><img src="img/g2.png" alt=""></div>
+      <div class="uf-title">Studio Upfont3d its now</div>
+      <div class="uf-desc">بداية الحلقة</div>
+    </div>
+
+    <div class="uf-slide">
+      <div class="uf-emoji"><img src="img/g2.png" alt=""></div>
+        <div class="hero-profile">
+    <img src="img/img_pro_upfont3d23.png" onerror="this.src='https://via.placeholder.com/90'">
+  </div>
+      <div class="uf-title">Studio Upfont3d its now</div>
+      <div class="uf-desc">في النص</div>
+    </div>
+
+    <div class="uf-slide">
+        <div class="hero-profile">
+    <img src="img/img_pro_upfont3d23.png" onerror="this.src='https://via.placeholder.com/90'">
+  </div>
+      <div class="uf-emoji"><img src="img/g2.png" alt=""></div>
+      <div class="uf-title"> Studio Upfont3d its now</div>
+      <div class="uf-desc">وترجع للأولى تاني</div>
+    </div>
+
+    <div class="uf-dots">
+      <span class="uf-dot uf-active"></span>
+      <span class="uf-dot"></span>
+      <span class="uf-dot"></span>
+    </div>
+<!-- Hero -->
+
+  </div>
+  <h1>من نحن؟</h1>
+   <h3>Upfont3d Studio</h3>
+  <p>استوديو عربي يجمع محبي رسم الأنمي  و انميشن ومانجا يايانية وعربية في مكان واحد، نهتم بالمحتوى الدقيق والأخبار الموثوقة👻🖌</p>
+</div>
+  </div>
+
+
+<!-- Hero -->
+<div class="hero">
+  <h1>نحول الخيال إلى رسوم متحركة</h1>
+  <p>استوديو رسم احترافي متخصص في الأنمي، الموشن جرافيك، والتصميم الرقمي. أكثر من 50 عمل للعملاء في الشرق الأوسط</p>
+  <div class="btn-group">
+    <a href="#works" class="btn btn-primary">شاهد أعمالنا</a>
+    <a href="#contact" class="btn btn-secondary">تواصل معنا</a>
+  </div>
+</div>
+<!-- Featured Works -->
+<div class="section" id="works">
+  <div class="section-title">
+    <h2>أعمال مميزة</h2>
+    <p>مختارات من أفضل مشاريعنا الأخيرة</p>
+
+
+    
+  </div>
+  <div class="gallery" id="works">
+    <div class="gallery-item">
+      <img src="img/demonslayer.png">
+      <div class="overlay">
+        <h4>شخصية أنمي أصلية</h4>
+        <p>تصميم شخصيات 2025</p>
+      </div>
+    </div>
+    <div class="gallery-item"id="works">
+      <img src="img/flam.png">
+      <div class="overlay">
+        <h4>خلفية سينمائية</h4>
+        <p>Digital Painting</p>
+      </div>
+    </div>
+    <div class="gallery-item"id="works">
+      <img src="img/channle.png">
+      <div class="overlay">
+        <h4>غلاف مانجا</h4>
+        <p>Cover Art</p>
+      </div>
+    </div>
+    <div class="gallery-item"id="works">
+      <img src="img/part2.png">
+      <div class="overlay">
+        <h4>مفهوم بيئة</h4>
+        <p>Environment Concept</p>
+      </div>
+    </div>
+    <div class="gallery-item"id="works">
+      <img src="img/tring.png">
+      <div class="overlay">
+        <h4>مشهد قتال</h4>
+        <p>Action Scene</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/hi.png">
+      <div class="overlay">
+        <h4>تصميم UI/UX</h4>
+        <p>Game Interface</p>     
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Video Section -->
+<div class="section" id="videos">
+  <div class="section-title">
+    <h2>عروض الأنيميشن</h2>
+    <p>شاهد الحركة وراء الرسوم</p>
+  </div>
+  
+  <div class="video-showcase">
+    <video src="video/hi.mp4" controls poster="img/pegin.png">
+    </video>
+    <div class="video-info">
+      <h3>عرض توضيحي - مشروع "الظلال"</h3>
+      <p>أنيميشن 2D كامل، 90 ثانية، تم إنتاجه خلال 3 أشهر</p>
+    </div>
+  </div>
+
+  <div class="video-showcase">
+    <video src="video/tring.mp4" controls poster="img/tring.png">
+    </video>
+    <div class="video-info">
+      <h3>عملية الرسم من البداية للنهاية</h3>
+      <p>Time-lapse لعمل فني كامل بالتفاصيل</p>
+    </div>
+  </div>
+</div>
+
+<!-- Team -->
+<div class="section" id="team">
+ <div class="section-title">
+   <h2>الفريق</h2>
+   <p>اسحب يمين ويسار لرؤية الفريق</p>
+ </div>
+ <div class="scroll-row">
+   <div class="team-card">
+     <img src="img/PROOOOOO2.png">
+     <h4>Artist Mohsen</h4>
+     <p>مدير الإبداع ومصمم الشخصيات</p>
+     <a href="mailto:artistmohsen055@gmail.com">artistmohsen055@gmail.com</a>
+   </div>
+   <div class="team-card">
+     <img src="https://via.placeholder.com/120">
+     <h4>Artist Mohsen</h4>
+     <p>محركة رئيسية 2D</p>
+   </div>
+   <div class="team-card">
+     <img src="https://via.placeholder.com/120">
+     <h4>Artist Mohsen</h4>
+     <p>فنان خلفيات ومؤثرات</p>
+   </div>
+ </div>
+</div>
+
+<!-- Contact -->
+<div class="section" id="contact">
+  <div class="section-title">
+    <h2>نبدأ مشروعك؟</h2>
+    <p>راسلنا وخلنا نحول فكرتك لحقيقة</p>
+  </div>
+  <div style="text-align:center">
+    <a href="mailto:upfont3dstudio@gmail.com" style="font-size:24px;color:var(--accent)">upfont3dstudio@gmail.com</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="social">
+    <a href="#"><img src="img/img_Instagram.png"></a>
+    <a href="#"><img src="img/tiktok_shfaf.png" alt=""></a>
+    <a href="#"><img src="img/img_youtube.png" alt=""></a>
+    <a href="#"><img src="img/img_twitter.png" alt=""></a>
+    <a href="#"><img src="img/img_fesbook.png" alt=""></a>
+  </div>
+  <p>© 2026 Studio Upfont3d. جميع الحقوق محفوظة</p>
+  <p style="margin-top:10px;font-size:12px">هذا الموقع للأعمال الأصلية فقط. نحترم حقوق الملكية الفكرية</p>
+</div>
+<script>
+// قائمة الموبايل
+function toggleDropdown(){
+  document.getElementById('dropdown').classList.toggle('show');
+  document.getElementById('mobileMenu').classList.toggle('show');
+}
+function sharePage(){ navigator.share?.({url:location.href}) }
+
+// Slider الرئيسي
+const ufSlides=document.querySelectorAll('.uf-slide');
+const ufDots=document.querySelectorAll('.uf-dot');
+const ufSlider=document.getElementById('ufSlider');
+let ufIndex=0,ufTotal=3,ufTimer;
+
+function ufShowSlide(i){
+ ufSlides.forEach(s=>s.classList.remove('uf-active'));
+ ufDots.forEach(d=>d.classList.remove('uf-active'));
+ ufSlides[i].classList.add('uf-active');
+ ufDots[i].classList.add('uf-active');
+ ufIndex=i;
+}
+
+function ufNext(){ufShowSlide((ufIndex+1)%ufTotal)}
+function ufStartTimer(){ufTimer=setInterval(ufNext,3000)}
+function ufResetTimer(){clearInterval(ufTimer);ufStartTimer()}
+ufStartTimer();
+
+ufDots.forEach((dot,i)=>dot.addEventListener('click',()=>{ufShowSlide(i);ufResetTimer()}));
+
+// سحب السلايدر الرئيسي
+let ufStartX=0;
+ufSlider.addEventListener('touchstart',e=>{ufStartX=e.touches[0].clientX;clearInterval(ufTimer)});
+ufSlider.addEventListener('touchend',e=>{
+ let diff=ufStartX-e.changedTouches[0].clientX;
+ if(Math.abs(diff)>50){diff>0?ufNext():ufShowSlide((ufIndex-1+ufTotal)%ufTotal)}
+ ufResetTimer()
+});
+
+// Background slider خلف البروفايل
+const bgSlides=document.querySelectorAll('.hero-bg-slide');
+const bgDots=document.querySelectorAll('.hero-bg-dot');
+let bgIndex=0,bgTotal=3;
+
+function showBgSlide(i){
+ bgSlides.forEach(s=>s.classList.remove('active'));
+ bgDots.forEach(d=>d.classList.remove('active'));
+ bgSlides[i].classList.add('active');
+ bgDots[i].classList.add('active');
+ bgIndex=i;
+}
+
+setInterval(()=>{showBgSlide((bgIndex+1)%bgTotal)},4000);
+
+bgDots.forEach((dot,i)=>{
+ dot.addEventListener('click',()=>showBgSlide(i))
+});
+</script>
+</body>
+</html>
